@@ -12,7 +12,7 @@
 # limitations under the License.
 ##
 VERSION := $(shell ./gradlew -q --console=plain :version)
-HDFS_VERSION := 3.3.6
+HDFS_VERSION := 3.4.3.3-4.5.0-2
 IMAGE_NAME := arenadata/kafka-with-ts-plugin
 IMAGE_VERSION := latest
 IMAGE_TAG := $(IMAGE_NAME):$(IMAGE_VERSION)
