@@ -177,6 +177,14 @@ public class HdfsStorage implements StorageBackend {
     }
 
     @Override
+    public void close() throws IOException {
+        fileSystem.close();
+        if (metricCollector != null) {
+            metricCollector.close();
+        }
+    }
+
+    @Override
     public String toString() {
         return "HdfsStorage{"
             + "root='" + absoluteRootPath + '\''

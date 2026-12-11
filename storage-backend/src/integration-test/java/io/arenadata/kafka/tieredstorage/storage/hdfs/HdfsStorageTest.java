@@ -35,6 +35,7 @@ import static io.arenadata.kafka.tieredstorage.storage.hdfs.HdfsStorageConfig.HD
 import static org.apache.hadoop.fs.FileSystem.FS_DEFAULT_NAME_KEY;
 import static org.apache.hadoop.http.HttpServer2.BIND_ADDRESS;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class HdfsStorageTest extends BaseStorageTest {
 
@@ -71,6 +72,18 @@ public class HdfsStorageTest extends BaseStorageTest {
         );
         hdfsStorage.configure(storeConfig);
         return hdfsStorage;
+    }
+
+    @Test
+    void testCloseClosesFileSystem() throws IOException {
+        final StorageBackend storage = storage();
+        final FileSystem fileSystem = miniDfsCluster.getFileSystem();
+
+        storage.close();
+
+        assertThatThrownBy(() -> fileSystem.exists(new Path(HDFS_ROOT_DIR)))
+            .isInstanceOf(IOException.class)
+            .hasMessage("Filesystem closed");
     }
 
     @Test
